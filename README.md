@@ -21,3 +21,21 @@ arduino-cli compile --fqbn arduino:avr:uno SensorSerial
 arduino-cli compile --fqbn arduino:avr:uno LcdMeter
 arduino-cli compile --fqbn arduino:avr:uno PwmPreview
 ```
+
+## Kayıt analizi / Recording analysis
+
+Seri monitörün zaman damgası ekleme seçeneğini kapat. `ms,adc` başlığıyla başlayan bir oturumu CSV olarak kaydet. Kart sıfırlandığında veya `millis()` başa döndüğünde yeni dosya başlat.
+
+Save one uninterrupted SensorSerial session with the header and no extra timestamps. Use Python 3.10+ to calculate the elapsed milliseconds, sample count, range and arithmetic mean in raw ADC units.
+
+```sh
+python3 summarize.py sample.csv
+```
+
+[Örnek veri / Synthetic sample](sample.csv) · 5 samples · 1008 ms · 0–1023 · mean 511.8
+
+## Testler / Tests
+
+```sh
+python3 -m unittest -v
+```
