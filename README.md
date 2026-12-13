@@ -1,2 +1,23 @@
-# arduino-projects
-Arduino Uno R3 sketches for serial sampling, an I2C LCD and PWM brightness control.
+# Arduino Projects · Uno R3
+
+[MIT License](LICENSE) · Türkçe / English
+
+Üç bağımsız örneği Arduino IDE ile ayrı ayrı aç. Kart olarak Arduino Uno seç. Ortak giriş için 10 kΩ potansiyometrenin uçlarını 5V ve GND’ye, orta ucunu A0’a bağla. Bağlantıları kartın enerjisi kesikken yap.
+
+Open each sketch independently for the Arduino Uno. With power disconnected, connect a 10 kΩ potentiometer across 5V and GND with the wiper on A0.
+
+| Örnek / Sketch | Bağlantı ve çıktı / Wiring and result |
+| --- | --- |
+| [SensorSerial](SensorSerial/SensorSerial.ino) | 9600 baud · 16 ölçüm ortalaması / mean of 16 samples, CSV |
+| [LcdMeter](LcdMeter/LcdMeter.ino) | 16×2 HD44780 + PCF8574, 5V, GND, SDA A4, SCL A5 · raw ADC 0–1023 |
+| [PwmPreview](PwmPreview/PwmPreview.ino) | D9 → 330 Ω → LED anode, cathode → GND · brightness 0–255 |
+
+LCD örneği standart Wire kütüphanesini kullanır. Modülün varsayılan adresi `0x27`. Farklı bir adres varsa `address` sabitini değiştir. Pin sırası kaynak dosyanın başında verilmiştir.
+
+The PWM sketch previews a duty signal on an LED. A motor requires its own compatible driver and power supply. The LCD uses the built-in Wire library and the backpack mapping in the sketch.
+
+```sh
+arduino-cli compile --fqbn arduino:avr:uno SensorSerial
+arduino-cli compile --fqbn arduino:avr:uno LcdMeter
+arduino-cli compile --fqbn arduino:avr:uno PwmPreview
+```
