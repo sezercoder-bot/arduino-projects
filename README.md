@@ -53,3 +53,14 @@ g++ -std=c++11 -Wall -Wextra tests/button.cpp -o button-test
 ~~~
 
 The button log uses ms,presses. The existing ADC analyzer accepts only ms,adc recordings.
+
+## AnalogAlarm · Uno
+
+[AnalogAlarm](AnalogAlarm/AnalogAlarm.ino) A0 girişini 100 ms arayla okur. Sekiz örnek dolunca kartın LED’i ortalama 700 ve üstünde yanar, 620 ve altında söner. Aradaki değerlerde önceki durum korunur. 9600 baud seri çıktısı `summarize.py` ile uyumludur.
+
+Try a 10 kΩ potentiometer between Uno 5V and GND with the wiper on A0. Turn it up, then slowly down. The gap between thresholds prevents flickering. The host test checks warmup, invalid samples, a single spike and both transitions without a board.
+
+~~~sh
+g++ -std=c++11 -Wall -Wextra tests/alarm.cpp -o /tmp/adc-test
+/tmp/adc-test
+~~~
