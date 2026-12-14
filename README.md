@@ -2,9 +2,9 @@
 
 [MIT License](LICENSE) · Türkçe / English
 
-Üç bağımsız örneği Arduino IDE ile ayrı ayrı aç. Kart olarak Arduino Uno seç. Ortak giriş için 10 kΩ potansiyometrenin uçlarını 5V ve GND’ye, orta ucunu A0’a bağla. Bağlantıları kartın enerjisi kesikken yap.
+Dört bağımsız örneği Arduino IDE ile ayrı ayrı aç. Kart olarak Arduino Uno seç. İlk üç örnekte ortak giriş için 10 kΩ potansiyometrenin uçlarını 5V ve GND’ye, orta ucunu A0’a bağla. Bağlantıları kartın enerjisi kesikken yap.
 
-Open each sketch independently for the Arduino Uno. With power disconnected, connect a 10 kΩ potentiometer across 5V and GND with the wiper on A0.
+Open each sketch independently for the Arduino Uno. For the first three examples, with power disconnected, connect a 10 kΩ potentiometer across 5V and GND with the wiper on A0.
 
 | Örnek / Sketch | Bağlantı ve çıktı / Wiring and result |
 | --- | --- |
@@ -39,3 +39,17 @@ python3 summarize.py sample.csv
 ```sh
 python3 -m unittest -v
 ```
+
+## Düğme sayacı / Button counter
+
+[ButtonCounter](ButtonCounter/ButtonCounter.ino) için kartın gücünü kesip normalde açık düğmeyi D2 ve GND arasına bağla. Seri monitörü 9600 baud ile aç. Her basışta dahili LED durum değiştirir. Bu örnekte potansiyometre kullanılmaz.
+
+The internal pull-up holds D2 high until the button closes. A 25 ms stable interval filters contact bounce. A held button counts once, and the loop stays responsive. The desktop test covers bounce, long holds, re-arming and clock wraparound.
+
+~~~sh
+arduino-cli compile --fqbn arduino:avr:uno ButtonCounter
+g++ -std=c++11 -Wall -Wextra tests/button.cpp -o button-test
+./button-test
+~~~
+
+The button log uses ms,presses. The existing ADC analyzer accepts only ms,adc recordings.
